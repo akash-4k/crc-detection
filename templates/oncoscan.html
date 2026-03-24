@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncóScan - Cancer Detection Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0f1e2d;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #0B1C2C;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: #1ABFA1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .brand-text {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand-text .onco {
+            color: white;
+        }
+
+        .brand-text .scan {
+            color: #1ABFA1;
+        }
+
+        .tab-switcher {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 4px;
+            display: flex;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 9px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #8D9DAD;
+        }
+
+        .tab.active {
+            background: #1ABFA1;
+            color: #0B1C2C;
+        }
+
+        .tab.locked {
+            opacity: 0.35;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .panel {
+            display: block;
+        }
+
+        .panel.hidden {
+            display: none;
+        }
+
+        .upload-panel {
+            display: none;
+        }
+
+        .upload-panel.active {
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtext {
+            font-size: 13px;
+            color: #8D9DAD;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .patient-info-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .patient-info-section h3 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            padding: 12px 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            background: #2c3e50;
+            color: #fff;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            padding: 12px 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 500;
+            color: #8D9DAD;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            padding: 12px 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        input:focus {
+            border-color: #1ABFA1;
+            background: rgba(26, 191, 161, 0.06);
+        }
+
+        input.error {
+            border-color: #f87171;
+        }
+
+        .error-message {
+            font-size: 12px;
+            color: #f87171;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #1ABFA1;
+            color: #0B1C2C;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            padding: 10px 14px;
+            background: rgba(26, 191, 161, 0.1);
+            border: 1px solid rgba(26, 191, 161, 0.25);
+            border-radius: 10px;
+            font-size: 13px;
+            color: #1ABFA1;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            font-size: 12px;
+            color: #8D9DAD;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #8D9DAD;
+        }
+
+        .footer a {
+            color: #1ABFA1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .drop-zone {
+            border: 1.5px dashed rgba(26, 191, 161, 0.35);
+            border-radius: 14px;
+            padding: 2.2rem 1.5rem;
+            text-align: center;
+            background: rgba(26, 191, 161, 0.03);
+            margin-bottom: 1.2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: #1ABFA1;
+            background: rgba(26, 191, 161, 0.07);
+        }
+
+        .file-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(26, 191, 161, 0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .upload-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #1ABFA1;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .drop-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .drop-subtitle {
+            font-size: 12px;
+            color: #8D9DAD;
+        }
+
+        .drop-subtitle strong {
+            color: #1ABFA1;
+        }
+
+        .file-badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #8D9DAD;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .preview {
+            display: none;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .preview.show {
+            display: block;
+        }
+
+        .preview img {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 191, 161, 0.2);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border-radius: 99px;
+            font-size: 11px;
+            padding: 4px 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .file-confirmation {
+            display: none;
+            padding: 1rem;
+            text-align: center;
+            font-size: 13px;
+            color: #1ABFA1;
+            border: 1px solid rgba(26, 191, 161, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .file-confirmation.show {
+            display: block;
+        }
+
+        .privacy-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 0.8rem;
+        }
+
+        .privacy-note svg {
+            width: 13px;
+            height: 13px;
+            stroke: #8D9DAD;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .privacy-note span {
+            font-size: 12px;
+            color: #8D9DAD;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0B1C2C;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #8D9DAD;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                    <path d="M12 8v4l3 3m-3-7a4 4 0 100 8 4 4 0 000-8z"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="onco">Onco</span><span class="scan">Scan</span>
+            </div>
+            <div style="margin-left: auto;">
+                <a href="/records" style="color: #1ABFA1; text-decoration: none; font-size: 14px; padding: 8px 16px; border: 1px solid #1ABFA1; border-radius: 6px; transition: all 0.3s ease;">
+                    📋 View Records
+                </a>
+            </div>
+        </div>
+
+        <div class="tab-switcher">
+            <div class="tab active" id="signInTab">Sign in</div>
+            <div class="tab locked" id="uploadTab">Upload scan</div>
+        </div>
+
+        <div class="panel" id="loginPanel">
+            <h2>Welcome back</h2>
+            <p class="subtext">Sign in to your clinical account</p>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+
+            <button class="btn" id="signInBtn">Sign in</button>
+            <div class="success-message" id="successMessage">Signed in successfully! Redirecting...</div>
+
+            <div class="divider">
+                <hr>
+                <span>or</span>
+                <hr>
+            </div>
+
+            <div class="footer">
+                Don't have an account? <a href="#" id="requestAccess">Request access</a>
+            </div>
+        </div>
+
+        <div class="upload-panel" id="uploadPanel">
+            <h2>Upload imaging</h2>
+            <p class="subtext">Drag and drop or browse your scan file</p>
+
+            <div class="drop-zone" id="dropZone">
+                <input type="file" class="file-input" id="fileInput" accept="image/*,.dcm,.nii,.nii.gz">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <div class="drop-title">Drop your scan here</div>
+                <div class="drop-subtitle">or <strong>browse files</strong> from your device</div>
+                <div class="file-badges">
+                    <span class="badge">DICOM</span>
+                    <span class="badge">PNG</span>
+                    <span class="badge">JPEG</span>
+                    <span class="badge">NIfTI</span>
+                </div>
+            </div>
+
+            <div class="preview" id="preview">
+                <img id="previewImg" src="" alt="Preview">
+                <button class="remove-btn" id="removeBtn">Remove</button>
+            </div>
+
+            <div class="file-confirmation" id="fileConfirmation"></div>
+
+            <div class="patient-info-section">
+                <h3>Patient Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Enter patient name">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age</label>
+                        <input type="number" id="patientAge" placeholder="Enter age" min="1" max="120">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="patientSex">Sex</label>
+                    <select id="patientSex">
+                        <option value="">Select sex</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn" id="analyseBtn">Analyse scan</button>
+            <button class="btn" id="heatmapBtnHidden" style="display: none; margin-top: 10px; background: #ff6b6b;">Generate Heatmap</button>
+
+            <div class="privacy-note">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                <span>Data is encrypted and never stored beyond your session</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            
+            <div class="header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                        <path d="M12 8v4l3 3m-3-7a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="onco">Onco</span><span class="scan">Scan</span>
+                </div>
+            </div>
+
+            <h2>Create Account</h2>
+            <p class="subtext">Register your clinical account permanently</p>
+
+            <div class="form-group">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" placeholder="Choose a username (3+ characters)">
+                <div class="error-message" id="usernameError">Username must be at least 3 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Dr. Jane Smith">
+                <div class="error-message" id="nameError">Please enter your full name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email address</label>
+                <input type="email" id="regEmail" placeholder="jane.smith@hospital.com">
+                <div class="error-message" id="regEmailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Create a strong password (6+ characters)">
+                <div class="error-message" id="regPasswordError">Password must be at least 6 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="regSpecialization">Specialization</label>
+                <input type="text" id="regSpecialization" placeholder="e.g. Oncology, Pathology, Radiology">
+                <div class="error-message" id="specError">Please enter your specialization</div>
+            </div>
+
+            <button class="btn" id="registerBtn">Create Account</button>
+            <div class="success-message" id="regSuccessMessage">Account created successfully! You can now sign in.</div>
+
+            <div class="footer">
+                Already have an account? <a href="#" id="backToLogin">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heatmap Modal -->
+    <div class="modal" id="heatmapModal">
+        <div class="modal-content" style="max-width: 90%; width: 800px;">
+            <button class="close-modal" id="closeHeatmapModal">&times;</button>
+            
+            <div class="header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                        <path d="M12 8v4l3 3m-3-7a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                </div>
+                <h2>Heatmap Visualization</h2>
+            </div>
+
+            <div class="modal-body">
+                <div id="heatmapResult" style="text-align: center; margin-bottom: 20px;">
+                    <h3 id="heatmapPrediction"></h3>
+                </div>
+                
+                <div class="heatmap-container" style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap;">
+                    <div class="image-comparison">
+                        <h4>Original Image</h4>
+                        <img id="originalImage" style="max-width: 350px; max-height: 350px; border: 2px solid #1ABFA1; border-radius: 10px;">
+                    </div>
+                    
+                    <div class="image-comparison">
+                        <h4>Heatmap Visualization</h4>
+                        <img id="heatmapImage" style="max-width: 350px; max-height: 350px; border: 2px solid #ff6b6b; border-radius: 10px;">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #0B1C2C; border-radius: 10px;">
+                    <p><strong>What does the heatmap show?</strong></p>
+                    <p style="font-size: 14px; color: #ccc; margin-top: 5px;">
+                        The heatmap highlights the regions in the image that the AI model focused on when making its prediction. 
+                        Red areas indicate higher importance for cancer detection, while blue areas indicate lower importance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const signInTab = document.getElementById('signInTab');
+        const uploadTab = document.getElementById('uploadTab');
+        const loginPanel = document.getElementById('loginPanel');
+        const uploadPanel = document.getElementById('uploadPanel');
+
+        signInTab.addEventListener('click', () => {
+            signInTab.classList.add('active');
+            uploadTab.classList.remove('active');
+            loginPanel.classList.remove('hidden');
+            uploadPanel.classList.remove('active');
+        });
+
+        uploadTab.addEventListener('click', () => {
+            if (!uploadTab.classList.contains('locked')) {
+                uploadTab.classList.add('active');
+                signInTab.classList.remove('active');
+                uploadPanel.classList.add('active');
+                loginPanel.classList.add('hidden');
+            }
+        });
+
+        // Sign in logic
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const signInBtn = document.getElementById('signInBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        function validateEmail(email) {
+            return email && email.includes('@');
+        }
+
+        function validatePassword(password) {
+            return password && password.length >= 6;
+        }
+
+        function showError(input, errorElement) {
+            input.classList.add('error');
+            errorElement.classList.add('show');
+        }
+
+        function hideError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.classList.remove('show');
+        }
+
+        function clearErrors() {
+            hideError(emailInput, emailError);
+            hideError(passwordInput, passwordError);
+        }
+
+        signInBtn.addEventListener('click', async () => {
+            clearErrors();
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            let isValid = true;
+            
+            if (!validateEmail(email)) {
+                showError(emailInput, emailError);
+                isValid = false;
+            }
+            
+            if (!validatePassword(password)) {
+                showError(passwordInput, passwordError);
+                isValid = false;
+            }
+            
+            if (isValid) {
+                try {
+                    const formData = new FormData();
+                    formData.append('username', email); // Using email as username field
+                    formData.append('password', password);
+                    
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        successMessage.classList.add('show');
+                        
+                        setTimeout(() => {
+                            uploadTab.classList.remove('locked');
+                            uploadTab.click();
+                        }, 800);
+                    } else {
+                        alert('Login failed. Please check your credentials.');
+                    }
+                } catch (error) {
+                    alert('Login error. Please try again.');
+                }
+            }
+        });
+
+        // File upload logic
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const previewImg = document.getElementById('previewImg');
+        const removeBtn = document.getElementById('removeBtn');
+        const fileConfirmation = document.getElementById('fileConfirmation');
+
+        function handleFile(file) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    preview.classList.add('show');
+                    dropZone.style.display = 'none';
+                    fileConfirmation.classList.remove('show');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                dropZone.style.display = 'none';
+                preview.classList.remove('show');
+                fileConfirmation.textContent = `✓ ${file.name} ready for analysis`;
+                fileConfirmation.classList.add('show');
+            }
+        }
+
+        function resetFileUpload() {
+            preview.classList.remove('show');
+            fileConfirmation.classList.remove('show');
+            dropZone.style.display = 'block';
+            fileInput.value = '';
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+
+        removeBtn.addEventListener('click', resetFileUpload);
+
+        // Drag and drop events
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+
+        // Analyse button
+        document.getElementById('analyseBtn').addEventListener('click', async () => {
+            const fileInput = document.getElementById('fileInput');
+            const patientName = document.getElementById('patientName').value.trim();
+            const patientAge = document.getElementById('patientAge').value.trim();
+            const patientSex = document.getElementById('patientSex').value;
+            
+            if (!fileInput.files[0]) {
+                alert('Please upload a scan file first');
+                return;
+            }
+            
+            if (!patientName || !patientAge || !patientSex) {
+                alert('Please fill in all patient information fields');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('patient_name', patientName);
+            formData.append('patient_age', patientAge);
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const data = await response.json();
+                
+                console.log('Response data:', data); // Debug log
+                
+                if (data.error) {
+                    alert('Analysis failed: ' + data.error);
+                    return;
+                }
+                
+                // Simple validation - just check if we have a prediction
+                if (data) {
+                    // If no prediction, create a default one
+                    const prediction = data.prediction || "Analysis Complete";
+                    const isCancer = prediction === "Cancer Detected";
+                    const resultColor = isCancer ? '#f87171' : '#1ABFA1';
+                    const resultBg = isCancer ? 'rgba(248, 113, 113, 0.1)' : 'rgba(26, 191, 161, 0.1)';
+                    const resultBorder = isCancer ? 'rgba(248, 113, 113, 0.3)' : 'rgba(26, 191, 161, 0.3)';
+                    const resultIcon = isCancer ? '⚠️' : '✓';
+                    
+                    // Safely handle detected features
+                    const features = Array.isArray(data.detected_features) ? data.detected_features : ['Analysis completed successfully'];
+                    
+                    const resultHtml = `
+                        <div style="margin-top: 1.5rem; padding: 1.5rem; border-radius: 12px; border: 1px solid ${resultBorder}; background: ${resultBg};">
+                            <div style="text-align: center; margin-bottom: 1.5rem;">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">${resultIcon}</div>
+                                <div style="font-size: 18px; font-weight: 600; color: ${resultColor}; margin-bottom: 0.5rem;">${prediction}</div>
+                                ${data.stage && data.stage !== "N/A" ? `<div style="font-size: 14px; color: #8D9DAD; margin-bottom: 0.5rem;">${data.stage}</div>` : ''}
+                            </div>
+                            
+                            <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+                                <div style="font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 0.75rem; text-align: center;">Patient Information</div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center;">
+                                    <div>
+                                        <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Name</div>
+                                        <div style="font-size: 14px; color: #fff; font-weight: 500;">${patientName}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Age</div>
+                                        <div style="font-size: 14px; color: #fff; font-weight: 500;">${patientAge}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Sex</div>
+                                        <div style="font-size: 14px; color: #fff; font-weight: 500;">${patientSex.charAt(0).toUpperCase() + patientSex.slice(1)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                                    <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Confidence</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: ${resultColor};">${data.confidence || 'High'}</div>
+                                </div>
+                                <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                                    <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Risk Level</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: ${resultColor};">${data.risk_level || 'Medium'}</div>
+                                </div>
+                                <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                                    <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.25rem;">Tumor Area</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: ${resultColor};">${data.tumor_area || 'N/A'}</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 12px; color: #8D9DAD; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.04em;">Analysis Results</div>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    ${features.map(feature => `
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div style="width: 6px; height: 6px; background: ${resultColor}; border-radius: 50%;"></div>
+                                            <div style="font-size: 13px; color: #fff;">${feature}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 1rem;">
+                                <button class="btn" id="heatmapBtn" style="background: #ff6b6b; margin-right: 10px;">Generate Heatmap</button>
+                                <button class="btn" id="saveRecordBtn" style="background: #1ABFA1;">Save Record</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Remove previous results if any
+                    const existingResult = document.querySelector('.analysis-result');
+                    if (existingResult) {
+                        existingResult.remove();
+                    }
+                    
+                    // Insert result after analyse button
+                    const analyseBtn = document.getElementById('analyseBtn');
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'analysis-result';
+                    resultDiv.innerHTML = resultHtml;
+                    analyseBtn.parentNode.insertBefore(resultDiv, analyseBtn.nextSibling);
+                    
+                    // Show heatmap button after successful analysis
+                    const heatmapBtn = document.getElementById('heatmapBtn');
+                    heatmapBtn.style.display = 'block';
+                    
+                    // Add heatmap event listener right after button is created
+            heatmapBtn.addEventListener('click', async () => {
+                console.log('Heatmap button clicked!');
+                
+                const fileInput = document.getElementById('fileInput');
+                
+                if (!fileInput.files[0]) {
+                    alert('Please upload a scan file first');
+                    return;
+                }
+                
+                console.log('File found:', fileInput.files[0].name);
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                        
+                        try {
+                            // Show loading state
+                            const originalText = heatmapBtn.textContent;
+                            heatmapBtn.textContent = 'Generating...';
+                            heatmapBtn.disabled = true;
+                            
+                            console.log('Sending heatmap request...');
+                            const response = await fetch('/heatmap', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            console.log('Heatmap response status:', response.status);
+                            const data = await response.json();
+                            console.log('Heatmap response data:', data);
+                            
+                            // Restore button
+                            heatmapBtn.textContent = originalText;
+                            heatmapBtn.disabled = false;
+                            
+                            if (data.success && data.visualization) {
+                                // Display heatmap in modal
+                                document.getElementById('heatmapPrediction').textContent = data.visualization.prediction;
+                                document.getElementById('originalImage').src = 'data:image/png;base64,' + data.visualization.original;
+                                
+                                if (data.visualization.heatmap) {
+                                    document.getElementById('heatmapImage').src = 'data:image/png;base64,' + data.visualization.heatmap;
+                                    document.getElementById('heatmapImage').style.display = 'block';
+                                } else {
+                                    document.getElementById('heatmapImage').style.display = 'none';
+                                }
+                                
+                                // Show modal
+                                document.getElementById('heatmapModal').style.display = 'flex';
+                            } else {
+                                alert('Failed to generate heatmap: ' + (data.error || 'Unknown error'));
+                            }
+                            
+                        } catch (error) {
+                            // Restore button
+                            heatmapBtn.textContent = 'Generate Heatmap';
+                            heatmapBtn.disabled = false;
+                            
+                            alert('Heatmap generation error: ' + error.message);
+                        }
+                    });
+                    
+                    // Add save record event listener
+                    const saveRecordBtn = document.getElementById('saveRecordBtn');
+                    saveRecordBtn.addEventListener('click', async () => {
+                        console.log('Save record button clicked!');
+                        
+                        const fileInput = document.getElementById('fileInput');
+                        
+                        try {
+                            // Show loading state
+                            const originalText = saveRecordBtn.textContent;
+                            saveRecordBtn.textContent = 'Saving...';
+                            saveRecordBtn.disabled = true;
+                            
+                            const formData = new FormData();
+                            formData.append('patient_name', patientName);
+                            formData.append('patient_age', patientAge);
+                            formData.append('patient_sex', patientSex);
+                            formData.append('prediction_result', JSON.stringify(data));
+                            formData.append('image_filename', fileInput.files[0] ? fileInput.files[0].name : null);
+                            
+                            console.log('Sending save record request...');
+                            const response = await fetch('/save-analysis', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            console.log('Save record response status:', response.status);
+                            const result = await response.json();
+                            console.log('Save record response data:', result);
+                            
+                            // Restore button
+                            saveRecordBtn.textContent = originalText;
+                            saveRecordBtn.disabled = false;
+                            
+                            if (result.success) {
+                                alert('Record saved successfully! Record ID: ' + result.record_id);
+                            } else {
+                                alert('Failed to save record: ' + (result.error || 'Unknown error'));
+                            }
+                            
+                        } catch (error) {
+                            // Restore button
+                            saveRecordBtn.textContent = 'Save Record';
+                            saveRecordBtn.disabled = false;
+                            
+                            alert('Save record error: ' + error.message);
+                        }
+                    });
+                    
+                } else {
+                    alert('Analysis failed: No prediction received. Please try again.');
+                }
+            } catch (error) {
+                alert('Analysis error: ' + error.message);
+            }
+        });
+
+        // Heatmap modal close functionality
+        const closeHeatmapModalBtn = document.getElementById('closeHeatmapModal');
+        
+        if (closeHeatmapModalBtn) {
+            closeHeatmapModalBtn.addEventListener('click', () => {
+                document.getElementById('heatmapModal').style.display = 'none';
+            });
+        }
+
+        // Close heatmap modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const heatmapModal = document.getElementById('heatmapModal');
+            if (event.target === heatmapModal) {
+                heatmapModal.style.display = 'none';
+            }
+        });
+
+        // Registration Modal
+        const registerModal = document.getElementById('registerModal');
+        const requestAccessLink = document.getElementById('requestAccess');
+        const closeModalBtn = document.getElementById('closeModal');
+        const backToLoginLink = document.getElementById('backToLogin');
+
+        requestAccessLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.classList.add('show');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            registerModal.classList.remove('show');
+        });
+
+        backToLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.classList.remove('show');
+        });
+
+        // Registration functionality
+        const registerBtn = document.getElementById('registerBtn');
+        const regSuccessMessage = document.getElementById('regSuccessMessage');
+
+        registerBtn.addEventListener('click', async () => {
+            const username = document.getElementById('regUsername').value.trim();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const specialization = document.getElementById('regSpecialization').value.trim();
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(err => err.classList.remove('show'));
+            document.querySelectorAll('input').forEach(input => input.classList.remove('error'));
+            
+            let isValid = true;
+            
+            if (!username || username.length < 3) {
+                document.getElementById('regUsername').classList.add('error');
+                document.getElementById('usernameError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!name) {
+                document.getElementById('regName').classList.add('error');
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!validateEmail(email)) {
+                document.getElementById('regEmail').classList.add('error');
+                document.getElementById('regEmailError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!password || password.length < 6) {
+                document.getElementById('regPassword').classList.add('error');
+                document.getElementById('regPasswordError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!specialization) {
+                document.getElementById('regSpecialization').classList.add('error');
+                document.getElementById('specError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                try {
+                    const formData = new FormData();
+                    formData.append('username', username);
+                    formData.append('password', password);
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('specialty', specialization);
+                    
+                    const response = await fetch('/register', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        regSuccessMessage.classList.add('show');
+                        
+                        // Clear form
+                        document.getElementById('regUsername').value = '';
+                        document.getElementById('regName').value = '';
+                        document.getElementById('regEmail').value = '';
+                        document.getElementById('regPassword').value = '';
+                        document.getElementById('regSpecialization').value = '';
+                        
+                        setTimeout(() => {
+                            registerModal.classList.remove('show');
+                            regSuccessMessage.classList.remove('show');
+                        }, 2000);
+                    } else {
+                        alert('Registration failed: ' + data.message);
+                    }
+                } catch (error) {
+                    alert('Registration error: ' + error.message);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

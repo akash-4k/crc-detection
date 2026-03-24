@@ -1,0 +1,32 @@
+{
+  "dr_smith": {
+    "password_hash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+    "name": "Dr. Smith",
+    "specialty": "Oncology",
+    "department": "Cancer Detection",
+    "email": "dr.smith@hospital.com"
+  },
+  "dr_jones": {
+    "password_hash": "c6ba91b90d922e159893f46c387e5dc1b3dc5c101a5a4522f03b987177a24a91",
+    "name": "Dr. Jones",
+    "specialty": "Oncology",
+    "department": "Cancer Detection",
+    "email": "dr.jones@hospital.com"
+  },
+  "akash": {
+    "password_hash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+    "name": "Akash reddy",
+    "specialty": "oncology",
+    "department": "Cancer Detection",
+    "email": "akash.31.07.04@gmail.com",
+    "created_at": "b7235ec73c6fb45f"
+  },
+  "aksj": {
+    "password_hash": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+    "name": "sb.dmfn",
+    "specialty": "pathology",
+    "department": "Cancer Detection",
+    "email": "akash@gmail.com",
+    "created_at": "dd892288ae337c00"
+  }
+}

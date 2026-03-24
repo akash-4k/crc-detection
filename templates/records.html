@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records - Oncoscan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1ABFA1;
+        }
+
+        .header p {
+            color: #8D9DAD;
+            font-size: 1.1rem;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1ABFA1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #8D9DAD;
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            padding: 12px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .search-box::placeholder {
+            color: #8D9DAD;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #1ABFA1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #15a08c;
+        }
+
+        .btn-danger {
+            background: #f87171;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ef4444;
+        }
+
+        .records-table {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .table th {
+            background: rgba(255,255,255,0.05);
+            font-weight: 600;
+            color: #1ABFA1;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .prediction-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .prediction-cancer {
+            background: rgba(248, 113, 113, 0.2);
+            color: #f87171;
+        }
+
+        .prediction-normal {
+            background: rgba(26, 191, 161, 0.2);
+            color: #1ABFA1;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1ABFA1;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #15a08c;
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 3rem;
+            color: #8D9DAD;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #8D9DAD;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/oncoscan" class="back-link">
+            ← Back to Analysis
+        </a>
+
+        <div class="header">
+            <h1>Patient Records</h1>
+            <p>Manage and view all patient analysis records</p>
+        </div>
+
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRecords">-</div>
+                <div class="stat-label">Total Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="cancerCases">-</div>
+                <div class="stat-label">Cancer Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="normalCases">-</div>
+                <div class="stat-label">Normal Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="cancerPercentage">-</div>
+                <div class="stat-label">Cancer %</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search by patient name, ID, or age...">
+            <button class="btn btn-primary" onclick="searchRecords()">Search</button>
+            <button class="btn btn-primary" onclick="loadRecords()">Refresh</button>
+        </div>
+
+        <div class="records-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Patient Name</th>
+                        <th>Age/Sex</th>
+                        <th>Prediction</th>
+                        <th>Stage</th>
+                        <th>Confidence</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTableBody">
+                    <tr>
+                        <td colspan="7" class="loading">Loading records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let allRecords = [];
+
+        // Load records when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecords();
+            loadStatistics();
+        });
+
+        // Search on Enter key
+        document.getElementById('searchBox').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchRecords();
+            }
+        });
+
+        async function loadRecords() {
+            try {
+                const response = await fetch('/api/records');
+                const data = await response.json();
+                
+                if (data.success) {
+                    allRecords = data.records;
+                    displayRecords(allRecords);
+                } else {
+                    showError('Failed to load records: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error loading records: ' + error.message);
+            }
+        }
+
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/statistics');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.statistics;
+                    document.getElementById('totalRecords').textContent = stats.total_records;
+                    document.getElementById('cancerCases').textContent = stats.cancer_cases;
+                    document.getElementById('normalCases').textContent = stats.normal_cases;
+                    document.getElementById('cancerPercentage').textContent = stats.cancer_percentage + '%';
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        function displayRecords(records) {
+            const tbody = document.getElementById('recordsTableBody');
+            
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-records">No records found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map(record => `
+                <tr>
+                    <td>${formatDate(record.timestamp)}</td>
+                    <td>${record.patient_name}</td>
+                    <td>${record.patient_age} / ${record.patient_sex}</td>
+                    <td>
+                        <span class="prediction-badge ${getPredictionClass(record.prediction_result.prediction)}">
+                            ${record.prediction_result.prediction || 'Analysis Complete'}
+                        </span>
+                    </td>
+                    <td>${record.prediction_result.stage || 'N/A'}</td>
+                    <td>${record.prediction_result.confidence || 'N/A'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-small" onclick="viewRecord('${record.id}')">View</button>
+                            <button class="btn btn-danger btn-small" onclick="deleteRecord('${record.id}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function searchRecords() {
+            const query = document.getElementById('searchBox').value.toLowerCase();
+            
+            if (!query) {
+                displayRecords(allRecords);
+                return;
+            }
+
+            const filteredRecords = allRecords.filter(record => 
+                record.patient_name.toLowerCase().includes(query) ||
+                record.id.toLowerCase().includes(query) ||
+                record.patient_age.includes(query) ||
+                record.patient_sex.toLowerCase().includes(query)
+            );
+
+            displayRecords(filteredRecords);
+        }
+
+        async function viewRecord(recordId) {
+            try {
+                const response = await fetch(`/api/records/${recordId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const record = data.record;
+                    alert(`Record Details:\n\nID: ${record.id}\nName: ${record.patient_name}\nAge: ${record.patient_age}\nSex: ${record.patient_sex}\nPrediction: ${record.prediction_result.prediction}\nStage: ${record.prediction_result.stage}\nConfidence: ${record.prediction_result.confidence}\nDate: ${formatDate(record.timestamp)}`);
+                } else {
+                    showError('Failed to load record: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error loading record: ' + error.message);
+            }
+        }
+
+        async function deleteRecord(recordId) {
+            if (!confirm('Are you sure you want to delete this record? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/records/${recordId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Record deleted successfully');
+                    loadRecords();
+                    loadStatistics();
+                } else {
+                    showError('Failed to delete record: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error deleting record: ' + error.message);
+            }
+        }
+
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString();
+        }
+
+        function getPredictionClass(prediction) {
+            return prediction === 'Cancer Detected' ? 'prediction-cancer' : 'prediction-normal';
+        }
+
+        function showError(message) {
+            alert(message);
+        }
+    </script>
+</body>
+</html>

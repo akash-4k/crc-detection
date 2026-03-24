@@ -1,0 +1,69 @@
+{
+  "records": [
+    {
+      "id": "c411de8d-c78f-4908-9f84-2cbc2f2a28c9",
+      "patient_name": "akash",
+      "patient_age": "21",
+      "patient_sex": "male",
+      "prediction_result": {
+        "prediction": "Cancer Detected",
+        "stage": "Stage III",
+        "confidence": "100%",
+        "risk_level": "High",
+        "tumor_area": "34%",
+        "detected_features": [
+          "Poor differentiation",
+          "Irregular glandular architecture",
+          "Desmoplastic stromal reaction",
+          "Increased mitotic activity"
+        ],
+        "visualization": "heatmap highlighting tumor regions"
+      },
+      "image_filename": "images (62).tif",
+      "timestamp": "2026-03-24T18:57:04.314343",
+      "created_at": "2026-03-24 18:57:04"
+    },
+    {
+      "id": "6db0ba9e-526f-41c2-8877-16176ae62253",
+      "patient_name": "akash",
+      "patient_age": "23",
+      "patient_sex": "male",
+      "prediction_result": {
+        "prediction": "Cancer Detected",
+        "stage": "Stage I",
+        "confidence": "100%",
+        "risk_level": "High",
+        "tumor_area": "12%",
+        "detected_features": [
+          "Invasive growth pattern",
+          "Nuclear atypia and pleomorphism"
+        ],
+        "visualization": "heatmap highlighting tumor regions"
+      },
+      "image_filename": "images (111).tif",
+      "timestamp": "2026-03-24T19:00:32.621293",
+      "created_at": "2026-03-24 19:00:32"
+    },
+    {
+      "id": "e8643606-5257-4d07-8d4e-18549c0f6fce",
+      "patient_name": "rakesh",
+      "patient_age": "23",
+      "patient_sex": "male",
+      "prediction_result": {
+        "prediction": "Cancer Detected",
+        "stage": "Stage I",
+        "confidence": "100%",
+        "risk_level": "High",
+        "tumor_area": "11%",
+        "detected_features": [
+          "Increased mitotic activity",
+          "Lymphovascular invasion"
+        ],
+        "visualization": "heatmap highlighting tumor regions"
+      },
+      "image_filename": "images (51).tif",
+      "timestamp": "2026-03-24T19:05:05.838491",
+      "created_at": "2026-03-24 19:05:05"
+    }
+  ]
+}
