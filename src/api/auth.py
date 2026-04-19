@@ -17,30 +17,26 @@ def setup_auth_routes(app):
     
     @app.get("/", response_class=HTMLResponse)
     async def home(request: Request):
-        """Serve login page"""
+        """Serve simple upload page"""
         try:
-            with open('templates/oncoscan.html', 'r', encoding='utf-8') as f:
+            with open('templates/simple_upload.html', 'r', encoding='utf-8') as f:
                 html_content = f.read()
             return HTMLResponse(content=html_content)
         except FileNotFoundError:
-            return HTMLResponse(content="<h1>Error: login.html not found</h1>", status_code=404)
+            return HTMLResponse(content="<h1>Error: simple_upload.html not found</h1>", status_code=404)
 
     @app.post("/login")
     async def login(request: Request, username: str = Form(...), password: str = Form(...)):
         """Handle doctor login"""
-        print(f"Login attempt for: {username}")
         if verify_doctor(username, password):
             # Set session
             doctor_info = get_doctor_info(username)
             request.session["doctor_id"] = doctor_info["id"]
             request.session["doctor_name"] = doctor_info["name"]
-            print(f"Session set: doctor_id={doctor_info['id']}, doctor_name={doctor_info['name']}")
-            print(f"Full session after login: {dict(request.session)}")
-            
+                        
             # Return success response for AJAX
             return {"success": True, "message": "Login successful"}
         else:
-            print("Login failed: invalid credentials")
             return {"success": False, "message": "Invalid username/email or password"}
 
     @app.post("/register")
@@ -78,9 +74,7 @@ def setup_auth_routes(app):
     @app.get("/oncoscan")
     async def oncoscan(request: Request):
         """Serve oncoscan analysis page"""
-        print(f"Session data in oncoscan: {dict(request.session)}")
         if "doctor_id" not in request.session or not request.session.get("doctor_id"):
-            print("No doctor_id in session, redirecting to login")
             return RedirectResponse(url="/")
         
         try:
@@ -93,9 +87,7 @@ def setup_auth_routes(app):
     @app.get("/records")
     async def records(request: Request):
         """Serve records management page"""
-        print(f"Session data in records: {dict(request.session)}")
         if "doctor_id" not in request.session or not request.session.get("doctor_id"):
-            print("No doctor_id in session, redirecting to login")
             return RedirectResponse(url="/")
         
         try:

@@ -28,5 +28,29 @@
     "department": "Cancer Detection",
     "email": "akash@gmail.com",
     "created_at": "dd892288ae337c00"
+  },
+  "fgm": {
+    "password_hash": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+    "name": "kola",
+    "specialty": "oncology",
+    "department": "Cancer Detection",
+    "email": "kola@gmail.com",
+    "created_at": "784a56927fae1414"
+  },
+  "kola": {
+    "password_hash": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+    "name": "kola",
+    "specialty": "oncology",
+    "department": "Cancer Detection",
+    "email": "kola@gmail.com",
+    "created_at": "cb377f6cb2a041b3"
+  },
+  "kolakola": {
+    "password_hash": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+    "name": "kola",
+    "specialty": "oncology",
+    "department": "Cancer Detection",
+    "email": "kola@gmail.com",
+    "created_at": "16e9f36b81b7ce18"
   }
 }

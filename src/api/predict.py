@@ -20,7 +20,7 @@ patient_analyses: List[Dict] = []
 def setup_prediction_routes(app, models, prediction_type="simple"):
     """Setup prediction routes with models"""
     
-    cnn_model, msvit_model, msvit_device, gnn_model, gnn_data, clinical_df, gnn_device = models
+    cnn_model = models[0]
     prediction_function = get_prediction_function(prediction_type)
     
     @app.post('/predict')
@@ -30,25 +30,17 @@ def setup_prediction_routes(app, models, prediction_type="simple"):
         patient_name: str = Form(...), 
         patient_age: str = Form(...)
     ):
-        """Predict cancer for uploaded image with patient and doctor tracking"""
-        # Check if doctor is authenticated
-        session = validate_session(request)
-        if not session:
-            raise HTTPException(status_code=401, detail="Not authenticated")
-        
+        """Predict cancer for uploaded image (direct upload)"""
         # Validate image format
         if not validate_image_format(file.filename):
             return {"result": "Image must be jpeg, jpg, png, tif, or tiff format!"}
         
         try:
-            doctor_id = session["doctor_id"]
-            doctor_name = session["doctor_name"]
             
             image = read_image(await file.read())
             prediction_result = prediction_function(
                 image, patient_name, patient_age, 
-                cnn_model, msvit_model, msvit_device, 
-                gnn_model, gnn_data, clinical_df, gnn_device
+                cnn_model
             )
             
             # Store analysis record
@@ -56,8 +48,6 @@ def setup_prediction_routes(app, models, prediction_type="simple"):
                 "id": len(patient_analyses) + 1,
                 "patient_name": patient_name,
                 "patient_age": patient_age,
-                "doctor_id": doctor_id,
-                "doctor_name": doctor_name,
                 "prediction": prediction_result.get("prediction", "Unknown"),
                 "timestamp": datetime.now().isoformat(),
                 "image_filename": file.filename
@@ -115,11 +105,6 @@ def setup_prediction_routes(app, models, prediction_type="simple"):
         file: UploadFile = File(...)
     ):
         """Generate heatmap visualization for uploaded image"""
-        # Check if doctor is authenticated
-        session = validate_session(request)
-        if not session:
-            raise HTTPException(status_code=401, detail="Not authenticated")
-        
         # Validate image format
         if not validate_image_format(file.filename):
             return {"error": "Image must be jpeg, jpg, png, tif, or tiff format!"}
@@ -129,8 +114,7 @@ def setup_prediction_routes(app, models, prediction_type="simple"):
             image = read_image(await file.read())
             prediction = prediction_function(
                 image, "patient", "65", 
-                cnn_model, msvit_model, msvit_device, 
-                gnn_model, gnn_data, clinical_df, gnn_device
+                cnn_model
             )
             
             # Generate visualization with heatmap

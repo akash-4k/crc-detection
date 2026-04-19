@@ -8,8 +8,6 @@ import uvicorn
 
 # Import models
 from src.models.cnn_model import load_colon_model
-from src.models.msvit_model import load_msvit_model
-from src.models.gnn_model import load_gnn_model
 
 # Import API routes
 from src.api.auth import setup_auth_routes
@@ -32,20 +30,16 @@ def create_app():
                        same_site="lax")
 
     # Load models
-    print("🔄 Loading models...")
     colon_model = load_colon_model()
-    msvit_model, msvit_device = load_msvit_model()
-    gnn_model, gnn_data, clinical_df, gnn_device = load_gnn_model()
     
-    # Package models for routes
-    models = (colon_model, msvit_model, msvit_device, gnn_model, gnn_data, clinical_df, gnn_device)
+    # Package models for routes (CNN only)
+    models = (colon_model,)
     
     # Setup routes
     setup_auth_routes(app)
     patient_analyses = setup_prediction_routes(app, models, prediction_type="simple")
     setup_database_routes(app)
     
-    print("✅ Application setup complete!")
     return app
 
 
@@ -54,8 +48,5 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    print("🔬 Starting Cancer Detection Web App...")
-    print("📁 Available at: http://127.0.0.1:8000")
-    print("🚀 Ready to analyze images!")
-    
+        
     uvicorn.run(app, host="127.0.0.1", port=8000)
